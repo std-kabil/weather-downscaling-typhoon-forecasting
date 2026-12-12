@@ -1,0 +1,46 @@
+{
+  "task": "task2_typhoon",
+  "purpose": "Shared default configuration for the IBTrACS typhoon prediction course experiments.",
+  "data": {
+    "data_path_env": "TYPHOON_DATA_PATH",
+    "data_path_default": "data/ibtracs_wp.csv",
+    "source_csv_name": "ibtracs.WP.list.v04r00.csv",
+    "input_len": 12,
+    "output_len": 4,
+    "features": ["LAT", "LON", "WMO_WIND", "WMO_PRES"],
+    "target": ["LAT", "LON"],
+    "requires_api_key": false
+  },
+  "split": {
+    "method": "deterministic_track_level_split",
+    "seed_env": "TYPHOON_SEED",
+    "seed_default": 42,
+    "train_ratio": 0.8,
+    "val_ratio": 0.1,
+    "test_ratio": 0.1,
+    "reason": "Split by source storm track to avoid leakage between train, validation, and test samples."
+  },
+  "runtime": {
+    "batch_size_env": "TYPHOON_BATCH_SIZE",
+    "epochs_env": "TYPHOON_EPOCHS"
+  },
+  "outputs": {
+    "output_dir_env": "TYPHOON_OUTPUT_DIR",
+    "output_dir_default": "outputs/task2_typhoon/",
+    "checkpoint_subdir": "checkpoints/",
+    "figures_subdir": "figures/",
+    "metrics_subdir": "metrics/",
+    "logs_subdir": "logs/"
+  },
+  "models": [
+    "cnn",
+    "lstm",
+    "transformer",
+    "diffusion",
+    "gan"
+  ],
+  "primary_metrics": [
+    "haversine_km",
+    "forecast_error_24h_km"
+  ]
+}

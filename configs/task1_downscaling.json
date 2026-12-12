@@ -1,0 +1,44 @@
+{
+  "task": "task1_downscaling",
+  "purpose": "Shared default configuration for the ERA5 downscaling course experiments.",
+  "data": {
+    "raw_dir_env": "DOWNSCALING_RAW_DIR",
+    "raw_dir_default": "task1_downscaling/",
+    "processed_dir_env": "DOWNSCALING_DATA_DIR",
+    "processed_dir_default": "task1_downscaling/processed_era5_t2m_downscaling/",
+    "variable": "t2m",
+    "scale_factor": 4,
+    "train_years": [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017],
+    "val_years": [2018, 2019],
+    "test_years": [2020],
+    "requires_cds_api_key": true
+  },
+  "runtime": {
+    "batch_size_env": "DOWNSCALING_BATCH_SIZE",
+    "epochs_env": "DOWNSCALING_EPOCHS",
+    "num_workers_env": "DOWNSCALING_NUM_WORKERS",
+    "max_samples_env": "DOWNSCALING_MAX_SAMPLES",
+    "eval_max_batches_env": "DOWNSCALING_EVAL_MAX_BATCHES"
+  },
+  "outputs": {
+    "output_dir_env": "DOWNSCALING_OUTPUT_DIR",
+    "output_dir_default": "outputs/task1_downscaling/",
+    "checkpoint_subdir": "checkpoints/",
+    "figures_subdir": "figures/",
+    "metrics_subdir": "metrics/",
+    "logs_subdir": "logs/"
+  },
+  "models": [
+    "cnn",
+    "lstm",
+    "transformer",
+    "diffusion",
+    "gan"
+  ],
+  "primary_metrics": [
+    "RMSE_K",
+    "MAE_K",
+    "PSNR_dB",
+    "SSIM"
+  ]
+}

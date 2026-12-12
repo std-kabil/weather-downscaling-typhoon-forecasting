@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+
+# Jupyter Notebooks checkpoints
+.ipynb_checkpoints/
+
+# Data files (large, download separately)
+data/
+.cdsapirc
+*.nc
+*.nc4
+*.h5
+*.hdf5
+*.csv
+*.npy
+ibtracs_*.csv
+era5_*.nc
+task1_downscaling/processed_era5_t2m_downscaling/
+task1_downscaling/era5_t2m_025deg_*.nc
+task2_typhoon/ibtracs_wp.csv
+task2_typhoon/ibtracs.WP.list.v04r00.csv
+
+# Model checkpoints
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+best_*.pth
+
+# Logs
+*.log
+runs/
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Results
+results/
+outputs/**
+!outputs/
+!outputs/.gitkeep
+figures/
